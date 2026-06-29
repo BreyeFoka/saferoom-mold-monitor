@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="design_doc_mode" content="canvas">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</helmet>
+
+<!-- ── Row 1 labels ── -->
+<div style="position:absolute;left:80px;top:46px;font:700 11px 'Outfit',sans-serif;color:#a0a0a0;letter-spacing:2px;text-transform:uppercase">Dashboard — 2 States</div>
+<div style="position:absolute;left:1040px;top:46px;font:700 11px 'Outfit',sans-serif;color:#a0a0a0;letter-spacing:2px;text-transform:uppercase">History / Charts</div>
+
+<!-- ══════════════════════════════════════════════
+     FRAME A · Dashboard · SAFE
+══════════════════════════════════════════════ -->
+<div style="position:absolute;left:80px;top:80px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-22px;font:500 11px 'Outfit',sans-serif;color:rgba(40,35,25,.55)">Dashboard · Safe State</div>
+  <div style="border-radius:44px;box-shadow:0 32px 80px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.09)">
+    <div style="border:2.5px solid #111;border-radius:44px;overflow:hidden;height:820px;display:flex;flex-direction:column;font-family:'Outfit',system-ui,sans-serif;background:#F8F7F3">
+
+      <!-- notch -->
+      <div style="background:#F8F7F3;padding-top:12px;display:flex;justify-content:center">
+        <div style="width:110px;height:26px;background:#111;border-radius:13px"></div>
+      </div>
+      <!-- status bar -->
+      <div style="background:#F8F7F3;display:flex;justify-content:space-between;padding:3px 22px 6px;font-size:12px;font-weight:500;color:#8A8880">
+        <span>9:41</span><span>●●●● 🔋</span>
+      </div>
+
+      <!-- header -->
+      <div style="background:#F8F7F3;padding:6px 20px 12px;display:flex;justify-content:space-between;align-items:center">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:38px;height:38px;border-radius:11px;background:#F59E0B;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 3px 10px rgba(245,158,11,.38)">🏠</div>
+          <div>
+            <div style="font-size:20px;font-weight:800;color:#1A1917;letter-spacing:-.5px;line-height:1.1">SafeRoom</div>
+            <div style="display:flex;align-items:center;gap:4px;margin-top:1px">
+              <span style="font-size:12px;font-weight:500;color:#8A8880">Living Room ▾</span>
+              <div style="width:5px;height:5px;border-radius:50%;background:#22C55E;margin-left:3px"></div>
+              <span style="font-size:10px;font-weight:700;color:#22C55E;letter-spacing:.6px">LIVE</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <div style="width:36px;height:36px;border:1.5px solid #ECEAE5;border-radius:11px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,.05)">🔔</div>
+          <div style="width:36px;height:36px;border:1.5px solid #ECEAE5;border-radius:11px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,.05)">⚙</div>
+        </div>
+      </div>
+      <div style="height:1px;background:#ECEAE5;margin:0 20px 0"></div>
+
+      <!-- ring area -->
+      <div style="background:radial-gradient(ellipse at 50% 45%,#ECFDF5 0%,#F8F7F3 62%);display:flex;flex-direction:column;align-items:center;padding:16px 0 10px">
+        <div style="font-size:10px;font-weight:700;color:#B8B6AE;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px">Room Status</div>
+        <svg viewBox="0 0 220 220" width="200" height="200" style="filter:drop-shadow(0 0 28px rgba(34,197,94,.3))">
+          <circle cx="110" cy="110" r="94" fill="none" stroke="#DCFCE7" strokeWidth="14"></circle>
+          <circle cx="110" cy="110" r="94" fill="none" stroke="#22C55E" strokeWidth="14" strokeDasharray="591" strokeDashoffset="0" strokeLinecap="round" transform="rotate(-90 110 110)"></circle>
+          <circle cx="110" cy="110" r="77" fill="#F0FDF4"></circle>
+          <text x="110" y="102" textAnchor="middle" fontSize="40" fontFamily="Outfit,sans-serif" fontWeight="800" fill="#15803D">SAFE</text>
+          <text x="110" y="121" textAnchor="middle" fontSize="11" fontFamily="Outfit,sans-serif" fontWeight="600" fill="#4ADE80">ALL SENSORS NORMAL</text>
+        </svg>
+      </div>
+
+      <!-- sensor grid -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px 16px 12px">
+        <div style="border:1.5px solid #ECEAE5;border-radius:18px;padding:13px 15px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">
+            <span style="font-size:10px;font-weight:700;color:#B8B6AE;letter-spacing:.6px">TEMP</span>
+            <div style="width:7px;height:7px;border-radius:50%;background:#22C55E"></div>
+          </div>
+          <div style="font-size:28px;font-weight:700;color:#1A1917;letter-spacing:-1px;line-height:1">22.3<span style="font-size:13px;font-weight:500;color:#8A8880">°C</span></div>
+          <div style="font-size:11px;font-weight:600;color:#22C55E;margin-top:7px">● Normal</div>
+        </div>
+        <div style="border:1.5px solid #ECEAE5;border-radius:18px;padding:13px 15px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">
+            <span style="font-size:10px;font-weight:700;color:#B8B6AE;letter-spacing:.6px">HUMIDITY</span>
+            <div style="width:7px;height:7px;border-radius:50%;background:#22C55E"></div>
+          </div>
+          <div style="font-size:28px;font-weight:700;color:#1A1917;letter-spacing:-1px;line-height:1">45<span style="font-size:13px;font-weight:500;color:#8A8880">%</span></div>
+          <div style="font-size:11px;font-weight:600;color:#22C55E;margin-top:7px">● Normal</div>
+        </div>
+        <div style="border:1.5px solid #FDE68A;border-radius:18px;padding:13px 15px;background:#FFFBEB;box-shadow:0 1px 3px rgba(0,0,0,.04),0 4px 14px rgba(245,158,11,.1)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">
+            <span style="font-size:10px;font-weight:700;color:#B8B6AE;letter-spacing:.6px">CO₂</span>
+            <div style="width:7px;height:7px;border-radius:50%;background:#F59E0B"></div>
+          </div>
+          <div style="font-size:28px;font-weight:700;color:#D97706;letter-spacing:-1px;line-height:1">812<span style="font-size:11px;font-weight:500;color:#D97706"> ppm</span></div>
+          <div style="font-size:11px;font-weight:600;color:#F59E0B;margin-top:7px">▲ Elevated</div>
+        </div>
+        <div style="border:1.5px solid #ECEAE5;border-radius:18px;padding:13px 15px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">
+            <span style="font-size:10px;font-weight:700;color:#B8B6AE;letter-spacing:.6px">AQI</span>
+            <div style="width:7px;height:7px;border-radius:50%;background:#22C55E"></div>
+          </div>
+          <div style="font-size:28px;font-weight:700;color:#1A1917;letter-spacing:-1px;line-height:1">32</div>
+          <div style="font-size:11px;font-weight:600;color:#22C55E;margin-top:7px">● Good</div>
+        </div>
+      </div>
+
+      <!-- device pills -->
+      <div style="display:flex;gap:10px;padding:0 16px 14px">
+        <div style="flex:1;border:1.5px solid #ECEAE5;border-radius:16px;padding:11px 13px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.04);display:flex;align-items:center;gap:10px">
+          <div style="width:34px;height:34px;border-radius:10px;background:#F4F2ED;display:flex;align-items:center;justify-content:center;font-size:17px">🌀</div>
+          <div>
+            <div style="font-size:9px;font-weight:700;color:#B8B6AE;letter-spacing:.8px">FAN</div>
+            <div style="font-size:14px;font-weight:700;color:#94A3B8">Standby</div>
+          </div>
+        </div>
+        <div style="flex:1;border:1.5px solid #FDE68A;border-radius:16px;padding:11px 13px;background:#FFFBEB;box-shadow:0 1px 3px rgba(245,158,11,.12),0 4px 12px rgba(245,158,11,.1);display:flex;align-items:center;gap:10px">
+          <div style="width:34px;height:34px;border-radius:10px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;font-size:17px">💨</div>
+          <div>
+            <div style="font-size:9px;font-weight:700;color:#B8B6AE;letter-spacing:.8px">DEHUMIDIFIER</div>
+            <div style="font-size:14px;font-weight:700;color:#D97706">Running</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex:1"></div>
+      <!-- bottom nav · Home active -->
+      <div style="border-top:1.5px solid #ECEAE5;display:flex;padding:8px 4px 14px;background:#fff">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px">
+          <span style="font-size:20px">🏠</span>
+          <span style="font-size:10px;font-weight:700;color:#F59E0B;letter-spacing:.4px">HOME</span>
+          <div style="width:4px;height:4px;border-radius:50%;background:#F59E0B"></div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">📈</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">HISTORY</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">⚡</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">DEVICES</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">🔔</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">ALERTS</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">⚙️</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">SETTINGS</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     FRAME B · Dashboard · HIGH RISK
+══════════════════════════════════════════════ -->
+<div style="position:absolute;left:560px;top:80px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-22px;font:500 11px 'Outfit',sans-serif;color:rgba(40,35,25,.55)">Dashboard · High Risk State</div>
+  <div style="border-radius:44px;box-shadow:0 32px 80px rgba(239,68,68,.18),0 8px 24px rgba(0,0,0,.1)">
+    <div style="border:2.5px solid #111;border-radius:44px;overflow:hidden;height:820px;display:flex;flex-direction:column;font-family:'Outfit',system-ui,sans-serif;background:#F8F7F3">
+
+      <!-- alert banner -->
+      <div style="background:#EF4444;padding:10px 20px;display:flex;align-items:center;gap:9px">
+        <span style="font-size:16px">⚠️</span>
+        <span style="font-size:14px;font-weight:700;color:#fff;letter-spacing:.2px">HIGH RISK — Ventilate immediately</span>
+      </div>
+
+      <!-- notch -->
+      <div style="background:#F8F7F3;padding-top:9px;display:flex;justify-content:center">
+        <div style="width:110px;height:26px;background:#111;border-radius:13px"></div>
+      </div>
+      <div style="background:#F8F7F3;display:flex;justify-content:space-between;padding:3px 22px 6px;font-size:12px;font-weight:500;color:#8A8880">
+        <span>9:41</span><span>●●●● 🔋</span>
+      </div>
+
+      <!-- header -->
+      <div style="background:#F8F7F3;padding:5px 20px 10px;display:flex;justify-content:space-between;align-items:center">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:38px;height:38px;border-radius:11px;background:#F59E0B;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 3px 10px rgba(245,158,11,.38)">🏠</div>
+          <div>
+            <div style="font-size:20px;font-weight:800;color:#1A1917;letter-spacing:-.5px;line-height:1.1">SafeRoom</div>
+            <div style="display:flex;align-items:center;gap:4px;margin-top:1px">
+              <span style="font-size:12px;font-weight:500;color:#8A8880">Living Room ▾</span>
+              <div style="width:5px;height:5px;border-radius:50%;background:#EF4444;margin-left:3px"></div>
+              <span style="font-size:10px;font-weight:700;color:#EF4444;letter-spacing:.6px">ALERT</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <div style="width:36px;height:36px;border:1.5px solid #FCA5A5;border-radius:11px;background:#FEF2F2;display:flex;align-items:center;justify-content:center;font-size:16px">🔔</div>
+          <div style="width:36px;height:36px;border:1.5px solid #ECEAE5;border-radius:11px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,.05)">⚙</div>
+        </div>
+      </div>
+      <div style="height:1px;background:#ECEAE5;margin:0 20px"></div>
+
+      <!-- ring area (red) -->
+      <div style="background:radial-gradient(ellipse at 50% 45%,#FEF2F2 0%,#F8F7F3 62%);display:flex;flex-direction:column;align-items:center;padding:12px 0 8px">
+        <div style="font-size:10px;font-weight:700;color:#B8B6AE;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px">Room Status</div>
+        <svg viewBox="0 0 220 220" width="195" height="195" style="filter:drop-shadow(0 0 28px rgba(239,68,68,.35))">
+          <circle cx="110" cy="110" r="94" fill="none" stroke="#FEE2E2" strokeWidth="14"></circle>
+          <circle cx="110" cy="110" r="94" fill="none" stroke="#EF4444" strokeWidth="14" strokeDasharray="591" strokeDashoffset="0" strokeLinecap="round" transform="rotate(-90 110 110)"></circle>
+          <circle cx="110" cy="110" r="77" fill="#FEF2F2"></circle>
+          <text x="110" y="96" textAnchor="middle" fontSize="24" fontFamily="Outfit,sans-serif" fontWeight="800" fill="#B91C1C">HIGH RISK</text>
+          <text x="110" y="117" textAnchor="middle" fontSize="12" fontFamily="Outfit,sans-serif" fontWeight="500" fill="#EF4444">Ventilate room</text>
+          <text x="110" y="133" textAnchor="middle" fontSize="12" fontFamily="Outfit,sans-serif" fontWeight="500" fill="#EF4444">immediately</text>
+        </svg>
+      </div>
+
+      <!-- sensor grid (all red) -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px 16px 12px">
+        <div style="border:1.5px solid #FCA5A5;border-radius:18px;padding:13px 15px;background:#FEF2F2;box-shadow:0 1px 3px rgba(239,68,68,.08),0 4px 14px rgba(239,68,68,.08)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">
+            <span style="font-size:10px;font-weight:700;color:#B8B6AE;letter-spacing:.6px">TEMP</span>
+            <div style="width:7px;height:7px;border-radius:50%;background:#EF4444"></div>
+          </div>
+          <div style="font-size:28px;font-weight:700;color:#B91C1C;letter-spacing:-1px;line-height:1">34.1<span style="font-size:13px;font-weight:500;color:#EF4444">°C</span></div>
+          <div style="font-size:11px;font-weight:600;color:#EF4444;margin-top:7px">▲ High</div>
+        </div>
+        <div style="border:1.5px solid #FCA5A5;border-radius:18px;padding:13px 15px;background:#FEF2F2;box-shadow:0 1px 3px rgba(239,68,68,.08),0 4px 14px rgba(239,68,68,.08)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">
+            <span style="font-size:10px;font-weight:700;color:#B8B6AE;letter-spacing:.6px">HUMIDITY</span>
+            <div style="width:7px;height:7px;border-radius:50%;background:#EF4444"></div>
+          </div>
+          <div style="font-size:28px;font-weight:700;color:#B91C1C;letter-spacing:-1px;line-height:1">83<span style="font-size:13px;font-weight:500;color:#EF4444">%</span></div>
+          <div style="font-size:11px;font-weight:600;color:#EF4444;margin-top:7px">▲ High</div>
+        </div>
+        <div style="border:1.5px solid #FCA5A5;border-radius:18px;padding:13px 15px;background:#FEF2F2;box-shadow:0 1px 3px rgba(239,68,68,.08),0 4px 14px rgba(239,68,68,.08)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">
+            <span style="font-size:10px;font-weight:700;color:#B8B6AE;letter-spacing:.6px">CO₂</span>
+            <div style="width:7px;height:7px;border-radius:50%;background:#EF4444"></div>
+          </div>
+          <div style="font-size:28px;font-weight:700;color:#B91C1C;letter-spacing:-1px;line-height:1">1540<span style="font-size:11px;font-weight:500;color:#EF4444"> ppm</span></div>
+          <div style="font-size:11px;font-weight:600;color:#EF4444;margin-top:7px">▲ Danger</div>
+        </div>
+        <div style="border:1.5px solid #FDE68A;border-radius:18px;padding:13px 15px;background:#FFFBEB;box-shadow:0 1px 3px rgba(0,0,0,.04),0 4px 14px rgba(245,158,11,.1)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">
+            <span style="font-size:10px;font-weight:700;color:#B8B6AE;letter-spacing:.6px">AQI</span>
+            <div style="width:7px;height:7px;border-radius:50%;background:#F59E0B"></div>
+          </div>
+          <div style="font-size:28px;font-weight:700;color:#D97706;letter-spacing:-1px;line-height:1">41</div>
+          <div style="font-size:11px;font-weight:600;color:#F59E0B;margin-top:7px">▲ Moderate</div>
+        </div>
+      </div>
+
+      <!-- device pills (both running) -->
+      <div style="display:flex;gap:10px;padding:0 16px 12px">
+        <div style="flex:1;border:1.5px solid #FDE68A;border-radius:16px;padding:11px 13px;background:#FFFBEB;box-shadow:0 1px 3px rgba(245,158,11,.12),0 4px 12px rgba(245,158,11,.1);display:flex;align-items:center;gap:10px">
+          <div style="width:34px;height:34px;border-radius:10px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;font-size:17px">🌀</div>
+          <div>
+            <div style="font-size:9px;font-weight:700;color:#B8B6AE;letter-spacing:.8px">FAN</div>
+            <div style="font-size:14px;font-weight:700;color:#D97706">Running</div>
+          </div>
+        </div>
+        <div style="flex:1;border:1.5px solid #FDE68A;border-radius:16px;padding:11px 13px;background:#FFFBEB;box-shadow:0 1px 3px rgba(245,158,11,.12),0 4px 12px rgba(245,158,11,.1);display:flex;align-items:center;gap:10px">
+          <div style="width:34px;height:34px;border-radius:10px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;font-size:17px">💨</div>
+          <div>
+            <div style="font-size:9px;font-weight:700;color:#B8B6AE;letter-spacing:.8px">DEHUMIDIFIER</div>
+            <div style="font-size:14px;font-weight:700;color:#D97706">Running</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex:1"></div>
+      <!-- bottom nav · Home active · badge on alerts -->
+      <div style="border-top:1.5px solid #ECEAE5;display:flex;padding:8px 4px 14px;background:#fff">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px">
+          <span style="font-size:20px">🏠</span>
+          <span style="font-size:10px;font-weight:700;color:#F59E0B;letter-spacing:.4px">HOME</span>
+          <div style="width:4px;height:4px;border-radius:50%;background:#F59E0B"></div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">📈</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">HISTORY</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">⚡</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">DEVICES</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative">
+          <span style="font-size:20px;opacity:.2">🔔</span>
+          <div style="position:absolute;top:0;right:7px;width:14px;height:14px;border-radius:50%;background:#EF4444;font-size:9px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif">3</div>
+          <span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">ALERTS</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">⚙️</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">SETTINGS</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     FRAME C · History / Charts
+══════════════════════════════════════════════ -->
+<div style="position:absolute;left:1040px;top:80px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-22px;font:500 11px 'Outfit',sans-serif;color:rgba(40,35,25,.55)">History / Charts Screen</div>
+  <div style="border-radius:44px;box-shadow:0 32px 80px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.09)">
+    <div style="border:2.5px solid #111;border-radius:44px;overflow:hidden;height:820px;display:flex;flex-direction:column;font-family:'Outfit',system-ui,sans-serif;background:#F8F7F3">
+
+      <div style="background:#F8F7F3;padding-top:12px;display:flex;justify-content:center">
+        <div style="width:110px;height:26px;background:#111;border-radius:13px"></div>
+      </div>
+      <div style="background:#F8F7F3;display:flex;justify-content:space-between;padding:3px 22px 6px;font-size:12px;font-weight:500;color:#8A8880">
+        <span>9:41</span><span>●●●● 🔋</span>
+      </div>
+
+      <!-- header + range selector -->
+      <div style="background:#F8F7F3;padding:6px 20px 12px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:20px;font-weight:800;color:#1A1917;letter-spacing:-.5px">Data History</div>
+          <div style="font-size:12px;font-weight:500;color:#8A8880;margin-top:1px">Living Room</div>
+        </div>
+        <div style="display:flex;gap:0;border:1.5px solid #ECEAE5;border-radius:22px;padding:3px;background:#fff">
+          <div style="background:#F59E0B;color:#fff;padding:4px 12px;border-radius:18px;font-size:12px;font-weight:700">24H</div>
+          <div style="color:#C8C6BE;padding:4px 11px;font-size:12px;font-weight:600">7D</div>
+          <div style="color:#C8C6BE;padding:4px 11px;font-size:12px;font-weight:600">30D</div>
+        </div>
+      </div>
+      <div style="height:1px;background:#ECEAE5;margin:0 20px"></div>
+
+      <!-- tab switcher -->
+      <div style="display:flex;background:#F8F7F3;border-bottom:1.5px solid #ECEAE5">
+        <div style="flex:1;text-align:center;padding:11px 0;font-size:14px;font-weight:700;color:#3B82F6;border-bottom:2.5px solid #3B82F6;margin-bottom:-1.5px">💧 Humidity</div>
+        <div style="flex:1;text-align:center;padding:11px 0;font-size:14px;font-weight:500;color:#C8C6BE">🌡 Temp</div>
+        <div style="flex:1;text-align:center;padding:11px 0;font-size:14px;font-weight:500;color:#C8C6BE">🌬 CO₂</div>
+      </div>
+
+      <!-- humidity chart -->
+      <div style="padding:14px 16px 4px;background:#fff">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px">
+          <span style="font-weight:600;color:#8A8880">Humidity %</span>
+          <span style="font-weight:700;color:#3B82F6">Now: 45%</span>
+        </div>
+        <div style="display:flex;gap:6px;align-items:flex-start">
+          <div style="display:flex;flex-direction:column;justify-content:space-between;font-size:10px;font-weight:600;color:#C8C6BE;height:94px;text-align:right;padding-top:0">
+            <span>90</span><span>65</span><span>40</span>
+          </div>
+          <div style="flex:1">
+            <svg viewBox="0 0 316 94" width="100%" height="94">
+              <defs>
+                <linearGradient id="humGrad" x1="0" y1="0" x2="0" y2="94" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.22"></stop>
+                  <stop offset="100%" stopColor="#3B82F6" stopOpacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="0" x2="316" y2="0" stroke="#F0EEE9" strokeWidth="1"></line>
+              <line x1="0" y1="47" x2="316" y2="47" stroke="#F0EEE9" strokeWidth="1"></line>
+              <line x1="0" y1="94" x2="316" y2="94" stroke="#F0EEE9" strokeWidth="1"></line>
+              <path d="M0,47 L40,56 L80,72 L120,78 L160,74 L200,60 L240,34 L280,14 L316,47 L316,94 L0,94 Z" fill="url(#humGrad)"></path>
+              <path d="M0,47 L40,56 L80,72 L120,78 L160,74 L200,60 L240,34 L280,14 L316,47" fill="none" stroke="#3B82F6" strokeWidth="2.5" strokeLinejoin="round"></path>
+              <!-- peak annotation -->
+              <rect x="248" y="2" width="44" height="16" rx="4" fill="#EF4444"></rect>
+              <text x="270" y="13" textAnchor="middle" fontSize="9" fontFamily="Outfit,sans-serif" fontWeight="700" fill="#fff">83% ▲</text>
+              <line x1="280" y1="18" x2="280" y2="14" stroke="#EF4444" strokeWidth="1.5"></line>
+              <circle cx="280" cy="14" r="3.5" fill="#EF4444"></circle>
+              <!-- current dot -->
+              <circle cx="316" cy="47" r="8" fill="#3B82F6" fillOpacity="0.15"></circle>
+              <circle cx="316" cy="47" r="4.5" fill="#3B82F6"></circle>
+            </svg>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:600;color:#C8C6BE;margin-left:24px;margin-top:3px">
+          <span>12AM</span><span>6AM</span><span>12PM</span><span>6PM</span><span>Now</span>
+        </div>
+      </div>
+
+      <!-- stats row -->
+      <div style="display:flex;margin:10px 16px;border:1.5px solid #ECEAE5;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+        <div style="flex:1;padding:10px;text-align:center;border-right:1px solid #ECEAE5">
+          <div style="font-size:10px;font-weight:700;color:#B8B6AE;letter-spacing:.5px">MIN</div>
+          <div style="font-size:20px;font-weight:700;color:#3B82F6;margin-top:3px;letter-spacing:-.5px">38%</div>
+        </div>
+        <div style="flex:1;padding:10px;text-align:center;border-right:1px solid #ECEAE5">
+          <div style="font-size:10px;font-weight:700;color:#B8B6AE;letter-spacing:.5px">AVG</div>
+          <div style="font-size:20px;font-weight:700;color:#1A1917;margin-top:3px;letter-spacing:-.5px">52%</div>
+        </div>
+        <div style="flex:1;padding:10px;text-align:center">
+          <div style="font-size:10px;font-weight:700;color:#B8B6AE;letter-spacing:.5px">MAX</div>
+          <div style="font-size:20px;font-weight:700;color:#EF4444;margin-top:3px;letter-spacing:-.5px">83%</div>
+        </div>
+      </div>
+
+      <!-- temp mini-chart -->
+      <div style="padding:4px 16px 8px;background:#fff">
+        <div style="display:flex;justify-content:space-between;margin-bottom:7px;font-size:13px">
+          <span style="font-weight:600;color:#8A8880">Temperature °C</span>
+          <span style="font-weight:700;color:#F59E0B">Now: 22.3°</span>
+        </div>
+        <div style="display:flex;gap:6px;align-items:flex-start">
+          <div style="display:flex;flex-direction:column;justify-content:space-between;font-size:10px;font-weight:600;color:#C8C6BE;height:70px;text-align:right">
+            <span>32</span><span>18</span>
+          </div>
+          <div style="flex:1">
+            <svg viewBox="0 0 316 70" width="100%" height="70">
+              <defs>
+                <linearGradient id="tmpGrad" x1="0" y1="0" x2="0" y2="70" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.2"></stop>
+                  <stop offset="100%" stopColor="#F59E0B" stopOpacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="0" x2="316" y2="0" stroke="#F0EEE9" strokeWidth="1"></line>
+              <line x1="0" y1="35" x2="316" y2="35" stroke="#F0EEE9" strokeWidth="1"></line>
+              <line x1="0" y1="70" x2="316" y2="70" stroke="#F0EEE9" strokeWidth="1"></line>
+              <path d="M0,57 L40,63 L80,69 L120,74 L160,63 L200,46 L240,28 L280,11 L316,40 L316,70 L0,70 Z" fill="url(#tmpGrad)"></path>
+              <path d="M0,57 L40,63 L80,69 L120,74 L160,63 L200,46 L240,28 L280,11 L316,40" fill="none" stroke="#F59E0B" strokeWidth="2.5" strokeLinejoin="round"></path>
+              <circle cx="316" cy="40" r="8" fill="#F59E0B" fillOpacity="0.15"></circle>
+              <circle cx="316" cy="40" r="4.5" fill="#F59E0B"></circle>
+            </svg>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:600;color:#C8C6BE;margin-left:24px;margin-top:3px">
+          <span>12AM</span><span>6AM</span><span>12PM</span><span>6PM</span><span>Now</span>
+        </div>
+      </div>
+
+      <!-- event -->
+      <div style="padding:6px 16px 10px;background:#fff">
+        <div style="font-size:10px;font-weight:700;color:#B8B6AE;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Notable Events</div>
+        <div style="border:1.5px solid #FCA5A5;border-radius:14px;padding:10px 14px;background:#FEF2F2;display:flex;gap:11px;align-items:center;box-shadow:0 2px 8px rgba(239,68,68,.08)">
+          <div style="width:8px;height:8px;border-radius:50%;background:#EF4444;flex-shrink:0"></div>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#B91C1C">HIGH RISK — 2h ago</div>
+            <div style="font-size:12px;color:#8A8880;margin-top:2px">Humidity 83%, CO₂ 1540 ppm</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex:1"></div>
+      <!-- bottom nav · History active -->
+      <div style="border-top:1.5px solid #ECEAE5;display:flex;padding:8px 4px 14px;background:#fff">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">🏠</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">HOME</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px">
+          <span style="font-size:20px">📈</span>
+          <span style="font-size:10px;font-weight:700;color:#F59E0B;letter-spacing:.4px">HISTORY</span>
+          <div style="width:4px;height:4px;border-radius:50%;background:#F59E0B"></div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">⚡</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">DEVICES</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">🔔</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">ALERTS</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">⚙️</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">SETTINGS</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Row 2 labels ── -->
+<div style="position:absolute;left:80px;top:966px;font:700 11px 'Outfit',sans-serif;color:#a0a0a0;letter-spacing:2px;text-transform:uppercase">Device Status</div>
+<div style="position:absolute;left:560px;top:966px;font:700 11px 'Outfit',sans-serif;color:#a0a0a0;letter-spacing:2px;text-transform:uppercase">Notification History</div>
+<div style="position:absolute;left:1040px;top:966px;font:700 11px 'Outfit',sans-serif;color:#a0a0a0;letter-spacing:2px;text-transform:uppercase">Settings / Thresholds</div>
+
+<!-- ══════════════════════════════════════════════
+     FRAME D · Device Status
+══════════════════════════════════════════════ -->
+<div style="position:absolute;left:80px;top:1000px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-22px;font:500 11px 'Outfit',sans-serif;color:rgba(40,35,25,.55)">Device Status Screen</div>
+  <div style="border-radius:44px;box-shadow:0 32px 80px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.09)">
+    <div style="border:2.5px solid #111;border-radius:44px;overflow:hidden;height:820px;display:flex;flex-direction:column;font-family:'Outfit',system-ui,sans-serif;background:#F8F7F3">
+
+      <div style="background:#F8F7F3;padding-top:12px;display:flex;justify-content:center">
+        <div style="width:110px;height:26px;background:#111;border-radius:13px"></div>
+      </div>
+      <div style="background:#F8F7F3;display:flex;justify-content:space-between;padding:3px 22px 6px;font-size:12px;font-weight:500;color:#8A8880">
+        <span>9:41</span><span>●●●● 🔋</span>
+      </div>
+
+      <!-- header with auto badge -->
+      <div style="background:#F8F7F3;padding:6px 20px 12px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:20px;font-weight:800;color:#1A1917;letter-spacing:-.5px">Devices</div>
+          <div style="font-size:12px;font-weight:500;color:#8A8880;margin-top:1px">Living Room</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;background:#F0FDF4;border:1.5px solid #BBF7D0;border-radius:22px;padding:5px 12px">
+          <div style="width:7px;height:7px;border-radius:50%;background:#22C55E"></div>
+          <span style="font-size:12px;font-weight:700;color:#15803D;letter-spacing:.3px">AUTO ON</span>
+        </div>
+      </div>
+      <div style="height:1px;background:#ECEAE5;margin:0 20px"></div>
+
+      <!-- fan card (OFF) -->
+      <div style="margin:16px 16px 12px;border:1.5px solid #ECEAE5;border-radius:22px;padding:18px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05)">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div style="width:48px;height:48px;border-radius:14px;background:#F4F2ED;display:flex;align-items:center;justify-content:center;font-size:24px">🌀</div>
+            <div>
+              <div style="font-size:17px;font-weight:700;color:#1A1917;line-height:1.1">Ceiling Fan</div>
+              <div style="font-size:12px;font-weight:500;color:#94A3B8;margin-top:2px">Standby — awaiting trigger</div>
+            </div>
+          </div>
+          <!-- toggle OFF -->
+          <div style="width:50px;height:28px;background:#E2E8F0;border-radius:14px;position:relative;flex-shrink:0">
+            <div style="width:24px;height:24px;background:#fff;border-radius:50%;position:absolute;left:2px;top:2px;box-shadow:0 2px 5px rgba(0,0,0,.18)"></div>
+          </div>
+        </div>
+        <!-- speed chips -->
+        <div style="display:flex;gap:8px;margin-bottom:12px">
+          <div style="border:1.5px solid #E2E8F0;border-radius:9px;padding:6px 14px;font-size:13px;font-weight:600;color:#C8C6BE">Low</div>
+          <div style="border:1.5px solid #E2E8F0;border-radius:9px;padding:6px 14px;font-size:13px;font-weight:600;color:#C8C6BE">Medium</div>
+          <div style="border:1.5px solid #E2E8F0;border-radius:9px;padding:6px 14px;font-size:13px;font-weight:600;color:#C8C6BE">High</div>
+        </div>
+        <div style="font-size:11px;font-weight:500;color:#C8C6BE">Last ran 2h ago · ran for 45 min</div>
+      </div>
+
+      <!-- dehumidifier card (RUNNING) -->
+      <div style="margin:0 16px 14px;border:1.5px solid #FDE68A;border-radius:22px;padding:18px;background:#FFFBEB;box-shadow:0 1px 3px rgba(245,158,11,.1),0 6px 20px rgba(245,158,11,.12)">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div style="width:48px;height:48px;border-radius:14px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;font-size:24px">💨</div>
+            <div>
+              <div style="font-size:17px;font-weight:700;color:#1A1917;line-height:1.1">Dehumidifier</div>
+              <div style="font-size:12px;font-weight:600;color:#D97706;margin-top:2px">Running · auto-triggered</div>
+            </div>
+          </div>
+          <!-- toggle ON -->
+          <div style="width:50px;height:28px;background:#F59E0B;border-radius:14px;position:relative;flex-shrink:0;box-shadow:0 2px 8px rgba(245,158,11,.4)">
+            <div style="width:24px;height:24px;background:#fff;border-radius:50%;position:absolute;right:2px;top:2px;box-shadow:0 2px 5px rgba(0,0,0,.18)"></div>
+          </div>
+        </div>
+        <!-- level bar -->
+        <div style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#D97706;margin-bottom:6px">
+            <span>Power level</span><span>High</span>
+          </div>
+          <div style="height:7px;background:#FEF3C7;border-radius:4px">
+            <div style="height:7px;width:80%;background:linear-gradient(90deg,#F59E0B,#D97706);border-radius:4px"></div>
+          </div>
+        </div>
+        <div style="font-size:11px;font-weight:500;color:#92400E">Running 14 min · Tank 60% full</div>
+      </div>
+
+      <!-- auto mode note -->
+      <div style="margin:0 16px;border:1.5px dashed #D1D5DB;border-radius:14px;padding:11px 16px;text-align:center;font-size:13px;font-weight:500;color:#B8B6AE;background:rgba(255,255,255,.5)">
+        Auto mode active — devices trigger when thresholds crossed
+      </div>
+
+      <div style="flex:1"></div>
+      <!-- bottom nav · Devices active -->
+      <div style="border-top:1.5px solid #ECEAE5;display:flex;padding:8px 4px 14px;background:#fff">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">🏠</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">HOME</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">📈</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">HISTORY</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px">
+          <span style="font-size:20px">⚡</span>
+          <span style="font-size:10px;font-weight:700;color:#F59E0B;letter-spacing:.4px">DEVICES</span>
+          <div style="width:4px;height:4px;border-radius:50%;background:#F59E0B"></div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">🔔</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">ALERTS</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">⚙️</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">SETTINGS</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     FRAME E · Notification History
+══════════════════════════════════════════════ -->
+<div style="position:absolute;left:560px;top:1000px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-22px;font:500 11px 'Outfit',sans-serif;color:rgba(40,35,25,.55)">Notification History Screen</div>
+  <div style="border-radius:44px;box-shadow:0 32px 80px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.09)">
+    <div style="border:2.5px solid #111;border-radius:44px;overflow:hidden;height:820px;display:flex;flex-direction:column;font-family:'Outfit',system-ui,sans-serif;background:#F8F7F3">
+
+      <div style="background:#F8F7F3;padding-top:12px;display:flex;justify-content:center">
+        <div style="width:110px;height:26px;background:#111;border-radius:13px"></div>
+      </div>
+      <div style="background:#F8F7F3;display:flex;justify-content:space-between;padding:3px 22px 6px;font-size:12px;font-weight:500;color:#8A8880">
+        <span>9:41</span><span>●●●● 🔋</span>
+      </div>
+
+      <div style="background:#F8F7F3;padding:6px 20px 12px">
+        <div style="font-size:20px;font-weight:800;color:#1A1917;letter-spacing:-.5px">Alert History</div>
+        <div style="font-size:12px;font-weight:500;color:#8A8880;margin-top:1px">3 unread · Push &amp; in-app</div>
+      </div>
+      <div style="height:1px;background:#ECEAE5;margin:0 20px"></div>
+
+      <!-- filter chips -->
+      <div style="display:flex;gap:8px;padding:12px 16px 10px;background:#F8F7F3">
+        <div style="background:#F59E0B;color:#fff;padding:6px 16px;border-radius:22px;font-size:12px;font-weight:700">All</div>
+        <div style="border:1.5px solid #ECEAE5;color:#B8B6AE;padding:6px 14px;border-radius:22px;font-size:12px;font-weight:600;background:#fff">🔴 Critical</div>
+        <div style="border:1.5px solid #ECEAE5;color:#B8B6AE;padding:6px 14px;border-radius:22px;font-size:12px;font-weight:600;background:#fff">🟡 Warning</div>
+      </div>
+
+      <!-- alert list -->
+      <div style="padding:0 16px;display:flex;flex-direction:column;gap:10px">
+
+        <div style="border:1.5px solid #FCA5A5;border-radius:18px;padding:14px 16px;background:#FEF2F2;box-shadow:0 2px 10px rgba(239,68,68,.1)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:8px;height:8px;border-radius:50%;background:#EF4444;flex-shrink:0"></div>
+              <span style="font-size:14px;font-weight:700;color:#B91C1C">HIGH RISK</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="background:#EF4444;color:#fff;border-radius:8px;padding:2px 8px;font-size:10px;font-weight:700">UNREAD</div>
+              <span style="font-size:11px;font-weight:500;color:#B8B6AE">2h ago</span>
+            </div>
+          </div>
+          <div style="font-size:13px;font-weight:500;color:#8A8880">Humidity 83%, CO₂ 1540 ppm — ventilate room</div>
+        </div>
+
+        <div style="border:1.5px solid #FDE68A;border-radius:18px;padding:14px 16px;background:#FFFBEB;box-shadow:0 2px 10px rgba(245,158,11,.1)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:8px;height:8px;border-radius:50%;background:#F59E0B;flex-shrink:0"></div>
+              <span style="font-size:14px;font-weight:700;color:#D97706">Elevated CO₂</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="background:#F59E0B;color:#fff;border-radius:8px;padding:2px 8px;font-size:10px;font-weight:700">UNREAD</div>
+              <span style="font-size:11px;font-weight:500;color:#B8B6AE">5h ago</span>
+            </div>
+          </div>
+          <div style="font-size:13px;font-weight:500;color:#8A8880">CO₂ reached 812 ppm — above safe limit</div>
+        </div>
+
+        <div style="border:1.5px solid #BBF7D0;border-radius:18px;padding:14px 16px;background:#F0FDF4;box-shadow:0 2px 10px rgba(34,197,94,.08)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:8px;height:8px;border-radius:50%;background:#22C55E;flex-shrink:0"></div>
+              <span style="font-size:14px;font-weight:700;color:#15803D">Status Cleared</span>
+            </div>
+            <span style="font-size:11px;font-weight:500;color:#B8B6AE">6h ago</span>
+          </div>
+          <div style="font-size:13px;font-weight:500;color:#8A8880">Room returned to SAFE — all sensors normal</div>
+        </div>
+
+        <div style="border:1.5px solid #FDE68A;border-radius:18px;padding:14px 16px;background:#FFFBEB;box-shadow:0 2px 10px rgba(245,158,11,.08)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:8px;height:8px;border-radius:50%;background:#F59E0B;flex-shrink:0"></div>
+              <span style="font-size:14px;font-weight:700;color:#D97706">Temp Warning</span>
+            </div>
+            <span style="font-size:11px;font-weight:500;color:#B8B6AE">Yesterday</span>
+          </div>
+          <div style="font-size:13px;font-weight:500;color:#8A8880">Temperature exceeded 30°C threshold</div>
+        </div>
+
+      </div>
+
+      <div style="flex:1"></div>
+      <!-- bottom nav · Alerts active -->
+      <div style="border-top:1.5px solid #ECEAE5;display:flex;padding:8px 4px 14px;background:#fff">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">🏠</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">HOME</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">📈</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">HISTORY</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">⚡</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">DEVICES</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px">
+          <span style="font-size:20px">🔔</span>
+          <span style="font-size:10px;font-weight:700;color:#F59E0B;letter-spacing:.4px">ALERTS</span>
+          <div style="width:4px;height:4px;border-radius:50%;background:#F59E0B"></div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">⚙️</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">SETTINGS</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     FRAME F · Settings / Thresholds
+══════════════════════════════════════════════ -->
+<div style="position:absolute;left:1040px;top:1000px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-22px;font:500 11px 'Outfit',sans-serif;color:rgba(40,35,25,.55)">Settings / Thresholds Screen</div>
+  <div style="border-radius:44px;box-shadow:0 32px 80px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.09)">
+    <div style="border:2.5px solid #111;border-radius:44px;overflow:hidden;height:820px;display:flex;flex-direction:column;font-family:'Outfit',system-ui,sans-serif;background:#F8F7F3">
+
+      <div style="background:#F8F7F3;padding-top:12px;display:flex;justify-content:center">
+        <div style="width:110px;height:26px;background:#111;border-radius:13px"></div>
+      </div>
+      <div style="background:#F8F7F3;display:flex;justify-content:space-between;padding:3px 22px 6px;font-size:12px;font-weight:500;color:#8A8880">
+        <span>9:41</span><span>●●●● 🔋</span>
+      </div>
+
+      <div style="background:#F8F7F3;padding:6px 20px 12px">
+        <div style="font-size:20px;font-weight:800;color:#1A1917;letter-spacing:-.5px">Settings</div>
+        <div style="font-size:12px;font-weight:500;color:#8A8880;margin-top:1px">Thresholds &amp; notifications</div>
+      </div>
+      <div style="height:1px;background:#ECEAE5;margin:0 20px 0"></div>
+
+      <!-- scrollable content area -->
+      <div style="flex:1;overflow:hidden;padding:14px 16px 0;display:flex;flex-direction:column;gap:0;background:#F8F7F3">
+
+        <!-- Sensor Thresholds section -->
+        <div style="font-size:10px;font-weight:700;color:#B8B6AE;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px">Sensor Thresholds</div>
+        <div style="background:#fff;border:1.5px solid #ECEAE5;border-radius:20px;padding:16px 18px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04)">
+
+          <!-- Temp -->
+          <div style="margin-bottom:14px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px">
+              <span style="color:#68675F">🌡 Max Temperature</span>
+              <span style="color:#F59E0B;font-weight:700">35°C</span>
+            </div>
+            <div style="height:6px;background:#F0EEE9;border-radius:3px;position:relative">
+              <div style="height:6px;width:40%;background:linear-gradient(90deg,#F59E0B,#D97706);border-radius:3px"></div>
+              <div style="position:absolute;left:40%;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;background:#fff;border:2.5px solid #F59E0B;border-radius:50%;box-shadow:0 1px 5px rgba(245,158,11,.45)"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:600;color:#C8C6BE;margin-top:3px"><span>18°C</span><span>60°C</span></div>
+          </div>
+
+          <!-- Humidity -->
+          <div style="margin-bottom:14px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px">
+              <span style="color:#68675F">💧 Max Humidity</span>
+              <span style="color:#F59E0B;font-weight:700">70%</span>
+            </div>
+            <div style="height:6px;background:#F0EEE9;border-radius:3px;position:relative">
+              <div style="height:6px;width:70%;background:linear-gradient(90deg,#F59E0B,#D97706);border-radius:3px"></div>
+              <div style="position:absolute;left:70%;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;background:#fff;border:2.5px solid #F59E0B;border-radius:50%;box-shadow:0 1px 5px rgba(245,158,11,.45)"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:600;color:#C8C6BE;margin-top:3px"><span>0%</span><span>100%</span></div>
+          </div>
+
+          <!-- CO2 -->
+          <div style="margin-bottom:14px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px">
+              <span style="color:#68675F">🌬 Max CO₂</span>
+              <span style="color:#F59E0B;font-weight:700">1000 ppm</span>
+            </div>
+            <div style="height:6px;background:#F0EEE9;border-radius:3px;position:relative">
+              <div style="height:6px;width:37%;background:linear-gradient(90deg,#F59E0B,#D97706);border-radius:3px"></div>
+              <div style="position:absolute;left:37%;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;background:#fff;border:2.5px solid #F59E0B;border-radius:50%;box-shadow:0 1px 5px rgba(245,158,11,.45)"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:600;color:#C8C6BE;margin-top:3px"><span>400 ppm</span><span>2000 ppm</span></div>
+          </div>
+
+          <!-- AQI -->
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px">
+              <span style="color:#68675F">🌫 Max AQI</span>
+              <span style="color:#F59E0B;font-weight:700">100</span>
+            </div>
+            <div style="height:6px;background:#F0EEE9;border-radius:3px;position:relative">
+              <div style="height:6px;width:50%;background:linear-gradient(90deg,#F59E0B,#D97706);border-radius:3px"></div>
+              <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;background:#fff;border:2.5px solid #F59E0B;border-radius:50%;box-shadow:0 1px 5px rgba(245,158,11,.45)"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:600;color:#C8C6BE;margin-top:3px"><span>0</span><span>200</span></div>
+          </div>
+        </div>
+
+        <!-- Notifications section -->
+        <div style="font-size:10px;font-weight:700;color:#B8B6AE;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px">Notifications</div>
+        <div style="background:#fff;border:1.5px solid #ECEAE5;border-radius:20px;overflow:hidden;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border-bottom:1px solid #F4F2ED">
+            <div>
+              <div style="font-size:14px;font-weight:600;color:#1A1917">Push on HIGH RISK</div>
+              <div style="font-size:11px;font-weight:500;color:#B8B6AE;margin-top:1px">FCM — works when app is closed</div>
+            </div>
+            <div style="width:50px;height:28px;background:#22C55E;border-radius:14px;position:relative;flex-shrink:0;box-shadow:0 2px 8px rgba(34,197,94,.35)">
+              <div style="width:24px;height:24px;background:#fff;border-radius:50%;position:absolute;right:2px;top:2px;box-shadow:0 2px 5px rgba(0,0,0,.18)"></div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 18px">
+            <div>
+              <div style="font-size:14px;font-weight:600;color:#1A1917">Alert sound</div>
+              <div style="font-size:11px;font-weight:500;color:#B8B6AE;margin-top:1px">Audible alarm on high risk</div>
+            </div>
+            <div style="width:50px;height:28px;background:#22C55E;border-radius:14px;position:relative;flex-shrink:0;box-shadow:0 2px 8px rgba(34,197,94,.35)">
+              <div style="width:24px;height:24px;background:#fff;border-radius:50%;position:absolute;right:2px;top:2px;box-shadow:0 2px 5px rgba(0,0,0,.18)"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room section -->
+        <div style="font-size:10px;font-weight:700;color:#B8B6AE;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px">Room</div>
+        <div style="background:#fff;border:1.5px solid #ECEAE5;border-radius:20px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border-bottom:1px solid #F4F2ED">
+            <span style="font-size:13px;font-weight:500;color:#8A8880">Room name</span>
+            <span style="font-size:13px;font-weight:700;color:#1A1917">Living Room</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 18px">
+            <span style="font-size:13px;font-weight:500;color:#8A8880">Sensor device ID</span>
+            <span style="font-size:13px;font-weight:700;color:#1A1917">RM-2024-001</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- bottom nav · Settings active -->
+      <div style="border-top:1.5px solid #ECEAE5;display:flex;padding:8px 4px 14px;background:#fff">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">🏠</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">HOME</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">📈</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">HISTORY</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">⚡</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">DEVICES</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:20px;opacity:.2">🔔</span><span style="font-size:10px;font-weight:600;color:#C8C6BE;letter-spacing:.4px">ALERTS</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px">
+          <span style="font-size:20px">⚙️</span>
+          <span style="font-size:10px;font-weight:700;color:#F59E0B;letter-spacing:.4px">SETTINGS</span>
+          <div style="width:4px;height:4px;border-radius:50%;background:#F59E0B"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+</body>
+</html>
