@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app_routes.dart';
 import '../data/dummy_data.dart';
+import '../data/user_profile_repository.dart';
 import '../widgets/safe_bottom_nav.dart';
 
 class DashboardHighRiskScreen extends StatelessWidget {
@@ -10,6 +11,7 @@ class DashboardHighRiskScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final data = DummyDataRepository.livingRoom;
+    final selectedRoom = UserProfileRepository.instance.selectedRoom;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F7F3),
@@ -50,15 +52,15 @@ class DashboardHighRiskScreen extends StatelessWidget {
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: const [
-                        Text('SafeRoom', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Color(0xFF1A1917))),
+                      children: [
+                        const Text('SafeRoom', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Color(0xFF1A1917))),
                         Row(
                           children: [
-                            Text('Living Room ▾', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Color(0xFF8A8880))),
-                            SizedBox(width: 6),
-                            _LiveDot(color: Color(0xFFEF4444)),
-                            SizedBox(width: 4),
-                            Text('ALERT', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFFEF4444), letterSpacing: .7)),
+                            Text('${selectedRoom.name} ▾', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Color(0xFF8A8880))),
+                            const SizedBox(width: 6),
+                            const _LiveDot(color: Color(0xFFEF4444)),
+                            const SizedBox(width: 4),
+                            const Text('ALERT', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFFEF4444), letterSpacing: .7)),
                           ],
                         ),
                       ],

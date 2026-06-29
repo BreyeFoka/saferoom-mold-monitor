@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../app_routes.dart';
 import '../data/dummy_data.dart';
 import '../data/firestore_sensor_repository.dart';
+import '../data/user_profile_repository.dart';
 import '../widgets/safe_bottom_nav.dart';
 
 class DashboardSafeScreen extends StatefulWidget {
@@ -65,14 +66,16 @@ class _DashboardSafeScreenState extends State<DashboardSafeScreen> {
   @override
   Widget build(BuildContext context) {
     final fallbackData = DummyDataRepository.livingRoom;
+    final selectedRoom = UserProfileRepository.instance.selectedRoom;
     final history = _history.isEmpty ? fallbackData.history : _history;
     final snapshot = history.last;
     final data = fallbackData;
+    final thresholds = selectedRoom.thresholds;
 
-    final tempStatus = snapshot.temperature <= data.thresholds.maxTemperature
+    final tempStatus = snapshot.temperature <= thresholds.maxTemperature
         ? '● Normal'
         : '▲ High';
-    final humidityStatus = snapshot.humidity <= data.thresholds.maxHumidity
+    final humidityStatus = snapshot.humidity <= thresholds.maxHumidity
         ? '● Normal'
         : '▲ High';
 
@@ -110,19 +113,19 @@ class _DashboardSafeScreenState extends State<DashboardSafeScreen> {
                           ),
                         ),
                         Row(
-                          children: const [
+                          children: [
                             Text(
-                              'Living Room ▾',
+                              '${selectedRoom.name} ▾',
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w500,
                                 color: Color(0xFF8A8880),
                               ),
                             ),
-                            SizedBox(width: 6),
-                            _LiveDot(color: Color(0xFF22C55E)),
-                            SizedBox(width: 4),
-                            Text(
+                            const SizedBox(width: 6),
+                            const _LiveDot(color: Color(0xFF22C55E)),
+                            const SizedBox(width: 4),
+                            const Text(
                               'LIVE',
                               style: TextStyle(
                                 fontSize: 10,

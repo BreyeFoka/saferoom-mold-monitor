@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app_routes.dart';
 import '../data/dummy_data.dart';
+import '../data/user_profile_repository.dart';
 import '../widgets/safe_bottom_nav.dart';
 
 class AlertsScreen extends StatefulWidget {
@@ -17,6 +18,7 @@ class _AlertsScreenState extends State<AlertsScreen> {
   @override
   Widget build(BuildContext context) {
     final data = DummyDataRepository.livingRoom;
+    final selectedRoom = UserProfileRepository.instance.selectedRoom;
     final alerts = data.alerts.where((a) {
       if (_filter == 'Critical') return a.severity == AlertSeverity.critical;
       if (_filter == 'Warning') return a.severity == AlertSeverity.warning;
@@ -30,7 +32,7 @@ class _AlertsScreenState extends State<AlertsScreen> {
           padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
           children: [
             const Text('Alert History', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
-            Text('${data.alerts.where((e) => e.unread).length} unread · Push & in-app', style: const TextStyle(color: Color(0xFF8A8880), fontSize: 12, fontWeight: FontWeight.w500)),
+            Text('${selectedRoom.name} · ${data.alerts.where((e) => e.unread).length} unread · Push & in-app', style: const TextStyle(color: Color(0xFF8A8880), fontSize: 12, fontWeight: FontWeight.w500)),
             const SizedBox(height: 10),
             const Divider(height: 1, color: Color(0xFFECEAE5)),
             const SizedBox(height: 10),

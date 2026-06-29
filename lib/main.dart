@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'app_routes.dart';
+import 'data/user_profile_repository.dart';
 import 'screens/alerts_screen.dart';
 import 'screens/dashboard_high_risk_screen.dart';
 import 'screens/dashboard_safe_screen.dart';
@@ -9,7 +10,9 @@ import 'screens/devices_screen.dart';
 import 'screens/history_screen.dart';
 import 'screens/settings_screen.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await UserProfileRepository.instance.initialize();
   runApp(const SafeRoomApp());
 }
 

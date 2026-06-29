@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../app_routes.dart';
 import '../data/dummy_data.dart';
 import '../data/firestore_sensor_repository.dart';
+import '../data/user_profile_repository.dart';
 import '../widgets/safe_bottom_nav.dart';
 
 class HistoryScreen extends StatefulWidget {
@@ -68,6 +69,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
   @override
   Widget build(BuildContext context) {
     final fallbackData = DummyDataRepository.livingRoom;
+    final selectedRoom = UserProfileRepository.instance.selectedRoom;
     final history = _history.isEmpty ? fallbackData.history : _history;
     final latest = history.last;
     final humidity = history.map((e) => e.humidity).toList();
@@ -116,7 +118,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       ),
                     ),
                     Text(
-                      data.roomName,
+                      selectedRoom.name,
                       style: const TextStyle(
                         fontSize: 12,
                         color: Color(0xFF8A8880),

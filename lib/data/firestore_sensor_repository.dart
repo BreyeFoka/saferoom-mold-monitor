@@ -28,7 +28,7 @@ class FirestoreSensorRepository {
       do {
         final query = {
           'pageSize': '$pageSize',
-          if (pageToken != null) 'pageToken': pageToken,
+          if (pageToken?.isNotEmpty ?? false) 'pageToken': pageToken!,
         };
 
         final uri = Uri.https(

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../app_routes.dart';
 import '../data/dummy_data.dart';
+import '../data/esp_control_repository.dart';
+import '../data/user_profile_repository.dart';
 import '../widgets/safe_bottom_nav.dart';
 
 class DevicesScreen extends StatefulWidget {
@@ -12,18 +14,143 @@ class DevicesScreen extends StatefulWidget {
 }
 
 class _DevicesScreenState extends State<DevicesScreen> {
+  static const _espApiBaseUrl = String.fromEnvironment('ESP_API_BASE_URL');
+  static const _espCommandPath =
+      String.fromEnvironment('ESP_COMMAND_PATH', defaultValue: '/api/actuators/command');
+  static const _espApiToken = String.fromEnvironment('ESP_API_TOKEN');
+  static const _espNodeId = String.fromEnvironment('ESP_NODE_ID', defaultValue: 'esp32-room-1');
+
+  final UserProfileRepository _profileRepository = UserProfileRepository.instance;
+
   late List<bool> _running;
+  late List<bool> _isSending;
+  EspControlRepository? _controlRepository;
 
   @override
   void initState() {
     super.initState();
     final devices = DummyDataRepository.livingRoom.devices;
-    _running = devices.map((d) => d.running).toList();
+    _running = List<bool>.filled(devices.length, false);
+    _isSending = List<bool>.filled(devices.length, false);
+    _syncFromSelectedRoom();
+    _profileRepository.addListener(_handleProfileChanged);
+  }
+
+  @override
+  void dispose() {
+    _profileRepository.removeListener(_handleProfileChanged);
+    super.dispose();
+  }
+
+  void _handleProfileChanged() {
+    if (!mounted) {
+      return;
+    }
+    setState(_syncFromSelectedRoom);
+  }
+
+  void _syncFromSelectedRoom() {
+    final room = _profileRepository.selectedRoom;
+    final devices = DummyDataRepository.livingRoom.devices;
+    _running = devices
+        .map(
+          (device) => _profileRepository.selectedRoomActuatorState(
+            _actuatorForDevice(device),
+            fallback: device.running,
+          ),
+        )
+        .toList();
+
+    final resolvedNodeId = room.nodeId.isEmpty ? _espNodeId : room.nodeId;
+    _controlRepository = _espApiBaseUrl.trim().isEmpty
+        ? null
+        : EspControlRepository(
+            baseUrl: _espApiBaseUrl,
+            commandPath: _espCommandPath,
+            apiToken: _espApiToken,
+            nodeId: resolvedNodeId,
+          );
+  }
+
+  String _actuatorForDevice(DeviceState device) {
+    final name = device.name.toLowerCase();
+    if (name.contains('fan')) {
+      return 'fan';
+    }
+    if (name.contains('humidifier')) {
+      return 'humidifier';
+    }
+    return name.replaceAll(' ', '_');
+  }
+
+  Future<void> _toggleDevice(int index, bool nextValue) async {
+    if (_isSending[index]) {
+      return;
+    }
+
+    final previousValue = _running[index];
+    setState(() {
+      _running[index] = nextValue;
+      _isSending[index] = true;
+    });
+
+    final controlRepository = _controlRepository;
+    if (controlRepository == null) {
+      await _profileRepository.setSelectedRoomActuatorState(
+        _actuatorForDevice(DummyDataRepository.livingRoom.devices[index]),
+        nextValue,
+      );
+      if (!mounted) {
+        return;
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'ESP API not configured. Set ESP_API_BASE_URL to send real commands.',
+          ),
+        ),
+      );
+      setState(() => _isSending[index] = false);
+      return;
+    }
+
+    try {
+      final device = DummyDataRepository.livingRoom.devices[index];
+      await controlRepository.sendActuatorCommand(
+        actuator: _actuatorForDevice(device),
+        turnOn: nextValue,
+      );
+      await _profileRepository.setSelectedRoomActuatorState(
+        _actuatorForDevice(device),
+        nextValue,
+      );
+
+      if (!mounted) {
+        return;
+      }
+      final stateLabel = nextValue ? 'ON' : 'OFF';
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('${device.name} command sent: $stateLabel')),
+      );
+    } catch (error) {
+      if (!mounted) {
+        return;
+      }
+      setState(() => _running[index] = previousValue);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to control device: $error')),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isSending[index] = false);
+      }
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final data = DummyDataRepository.livingRoom;
+    final selectedRoom = _profileRepository.selectedRoom;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F7F3),
@@ -38,7 +165,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text('Devices', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
-                    Text(data.roomName, style: const TextStyle(color: Color(0xFF8A8880), fontSize: 12, fontWeight: FontWeight.w500)),
+                    Text(selectedRoom.name, style: const TextStyle(color: Color(0xFF8A8880), fontSize: 12, fontWeight: FontWeight.w500)),
                   ],
                 ),
                 Container(
@@ -64,6 +191,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
             ...List.generate(data.devices.length, (index) {
               final d = data.devices[index];
               final on = _running[index];
+              final sending = _isSending[index];
               return Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: Container(
@@ -95,17 +223,29 @@ class _DevicesScreenState extends State<DevicesScreen> {
                               children: [
                                 Text(d.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17)),
                                 Text(
-                                  d.subtitle,
+                                  sending ? 'Sending command...' : d.subtitle,
                                   style: TextStyle(color: on ? const Color(0xFFD97706) : const Color(0xFF94A3B8), fontWeight: FontWeight.w600, fontSize: 12),
                                 ),
                               ],
                             ),
                           ),
-                          Switch(
-                            value: on,
-                            activeThumbColor: Colors.white,
-                            activeTrackColor: const Color(0xFFF59E0B),
-                            onChanged: (value) => setState(() => _running[index] = value),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (sending)
+                                const SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: CircularProgressIndicator(strokeWidth: 2),
+                                ),
+                              if (sending) const SizedBox(width: 8),
+                              Switch(
+                                value: on,
+                                activeThumbColor: Colors.white,
+                                activeTrackColor: const Color(0xFFF59E0B),
+                                onChanged: sending ? null : (value) => _toggleDevice(index, value),
+                              ),
+                            ],
                           ),
                         ],
                       ),
